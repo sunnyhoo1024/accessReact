@@ -13,13 +13,13 @@
   "terminals": [
     {
       "name": "accessReact :3000",
-      "description": "Create React App dev server (webpack 4 needs the OpenSSL legacy provider on Node 22).",
-      "command": "NODE_OPTIONS=--openssl-legacy-provider BROWSER=none CI=false PORT=3000 yarn start"
+      "description": "Create React App dev server. Webpack 4 needs the OpenSSL legacy provider on Node 22; CI=true keeps the server alive when stdin is not a TTY (CRA's start script otherwise exits on stdin end).",
+      "command": "NODE_OPTIONS=--openssl-legacy-provider BROWSER=none CI=true PORT=3000 yarn start"
     },
     {
       "name": "Vue3TS :8080",
-      "description": "Vue 3 + TypeScript dev server (vue-cli-service / webpack 5).",
-      "command": "cd ../Vue3TS && pnpm run serve -- --port 8080"
+      "description": "Vue 3 + TypeScript dev server (vue-cli-service / webpack 5). PORT overrides the port hardcoded in vue.config.js so it does not collide with accessReact on 3000.",
+      "command": "cd ../Vue3TS && PORT=8080 pnpm run serve"
     },
     {
       "name": "vuePlus :5173",
