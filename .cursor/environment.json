@@ -1,0 +1,30 @@
+{
+  "name": "accessReact + Vue workspace",
+  "install": "bash .cursor/install.sh",
+  "repositoryDependencies": [
+    "github.com/sunnyhoo1024/Vue3TS",
+    "github.com/sunnyhoo1024/vuePlus"
+  ],
+  "ports": [
+    { "name": "accessReact (CRA)", "port": 3000 },
+    { "name": "Vue3TS (vue-cli)", "port": 8080 },
+    { "name": "vuePlus (Vite)", "port": 5173 }
+  ],
+  "terminals": [
+    {
+      "name": "accessReact :3000",
+      "description": "Create React App dev server (webpack 4 needs the OpenSSL legacy provider on Node 22).",
+      "command": "NODE_OPTIONS=--openssl-legacy-provider BROWSER=none CI=false PORT=3000 yarn start"
+    },
+    {
+      "name": "Vue3TS :8080",
+      "description": "Vue 3 + TypeScript dev server (vue-cli-service / webpack 5).",
+      "command": "cd ../Vue3TS && pnpm run serve -- --port 8080"
+    },
+    {
+      "name": "vuePlus :5173",
+      "description": "Vue 3 + Vite dev server.",
+      "command": "cd ../vuePlus && pnpm run dev -- --host 0.0.0.0 --port 5173"
+    }
+  ]
+}
